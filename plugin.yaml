@@ -1,5 +1,5 @@
 name: valorbrain
-version: "1.0.0"
+version: "1.0.1"
 description: "Shared memory for a team's agents: decisions with who made them and why, facts with the date they became true, and handoffs."
 author: Valor Digital
 license: MIT

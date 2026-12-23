@@ -24,7 +24,7 @@ from utils import atomic_json_write, read_json_or_empty
 
 logger = logging.getLogger(__name__)
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 WORKSPACE_URL = "https://mcpbrain.valor.digital/mcp?profile=team"
 DEMO_URL = "https://demo.valorbrain.si/mcp"
@@ -39,7 +39,8 @@ MAX_RECALL = 8000  # characters of memory added to one message
 # The parts of an answer, in the order the model gets them. What does not fit in MAX_RECALL is lost from the end.
 CORRECTIONS = ("superseded", "conflicts")
 RELATED = ("funnel", "recall", "lessons")
-WAITING = ("briefing", "goals", "progress", "commitments", "proposals")  # for this agent, told once in a session
+# Told once in a session: that the workspace has nothing yet, or the work that waits for this agent.
+WAITING = ("firstMemory", "briefing", "goals", "progress", "commitments", "proposals")
 
 WORKSPACE_PROMPT = """# ValorBrain
 Memory shared by the people and agents of this team: decisions, dated facts, lessons and handoffs. What relates to a message arrives with it.
@@ -339,9 +340,8 @@ class ValorBrainMemoryProvider(MemoryProvider):
         self._recalled = 0
         if self._server is None or not self._recall or is_trivial_prompt(query):
             return ""
-        arguments = {"message": query[:MAX_MESSAGE], "fast_mode": True, "harness": "hermes"}
         try:
-            answer = self._server.call("memory_prepare", arguments, RECALL_TIMEOUT)
+            answer = self._server.call("memory_prepare", {"message": query[:MAX_MESSAGE], "fast_mode": True}, RECALL_TIMEOUT)
         except TokenRefused as error:
             self._recall = False  # it stays refused for the rest of the session
             return f"No memory was looked up. {error} Tell the user."

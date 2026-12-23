@@ -32,6 +32,14 @@ def test_the_first_message_brings_what_waits_and_the_next_ones_only_what_relates
     assert BLOCKS["briefing"] in provider.prefetch("What is left to do?")
 
 
+def test_a_new_workspace_says_once_that_it_is_empty(server, start):
+    provider = start()
+    server.reply = recall(identity="## You here", firstMemory="This workspace is empty.")
+    assert provider.prefetch("How much is the Pro plan?") == "This workspace is empty."
+    assert provider.recall_status() is None
+    assert provider.prefetch("And who decided it?") == ""
+
+
 def test_nothing_is_added_when_the_memory_has_nothing(server, start):
     provider = start()
     server.reply = recall(identity="## You here")
