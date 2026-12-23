@@ -13,7 +13,9 @@ hermes plugins install valorbrain
 hermes memory setup
 ```
 
-Choose `valorbrain`, then one of two memories:
+If your catalog does not have it yet, `hermes plugins install ValorBrain/hermes-valorbrain` installs it from GitHub.
+
+In the setup, choose `valorbrain`, then one of two memories:
 
 - **demo**: a read-only memory of a made-up company. No account and no token. Start a session and ask *What is still missing in the customer import of Example Stores?*
 - **workspace**: the memory of your team. It asks for a token.
@@ -29,6 +31,8 @@ From a terminal, with no browser, this creates a workspace and prints its token 
 ```bash
 npx -y @valorbrain/cli@latest init --agent --agent-caller hermes --json
 ```
+
+That workspace lasts 30 days. To keep it, link it to your e-mail with `npx -y @valorbrain/cli@latest init --email you@example.com`.
 
 ## What it does
 
