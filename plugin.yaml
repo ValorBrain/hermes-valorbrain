@@ -1,0 +1,11 @@
+name: valorbrain
+version: "1.0.0"
+description: "Shared memory for a team's agents: decisions with who made them and why, facts with the date they became true, and handoffs."
+author: Valor Digital
+license: MIT
+homepage: https://valorbrain.si/
+requires_hermes: ">=0.22.0"
+optional_env:
+  - name: VALORBRAIN_MCP_TOKEN
+    description: "ValorBrain token (starts with vbm_), from https://valorbrain.valor.digital/settings/mcp-tokens"
+    password: true
